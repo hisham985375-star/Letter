@@ -1,0 +1,27 @@
+# Dependencies and build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Raw unoptimized root media originals (processed assets live in public/media/)
+/*.heic
+/*.HEIC
+/*.mp4
+/*.MP4
+/*.jpg
+/*.JPG
+/*.png
+/*.PNG
+
+# Large video files (hosted in Supabase Storage for Option A)
+public/media/videos/*.mp4
+
+# Editor & OS files
+.DS_Store
+Thumbs.db
+.vscode/

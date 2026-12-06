@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root {
+  --ivory-bg: #faf5eb;
+  --ivory-warm: #f3ead9;
+  --burgundy-deep: #360c11;
+  --burgundy-mid: #4e131b;
+  --burgundy-rich: #6a1b26;
+  --ink-dark: #2c1e1a;
+  --ink-muted: #5b4640;
+  --gold-soft: #d9b882;
+  --cream-card: #fcf7ed;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--ivory-bg);
+  color: var(--ink-dark);
+  font-family: 'Lora', Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+.font-handwritten {
+  font-family: 'Dancing Script', cursive;
+}
+
+.font-serif-display {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-serif-body {
+  font-family: 'Lora', Georgia, serif;
+}
+
+.font-ui {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+/* Warm subtle paper grain overlay */
+.ivory-surface {
+  background: radial-gradient(circle at 50% 32%, #fffcf6 0%, #faf5eb 58%, #f1e6d2 100%);
+}
+
+/* Damask background for the post-letter website */
+.damask-backdrop {
+  background-color: #340a10;
+  background-image:
+    linear-gradient(180deg, rgba(38, 6, 11, 0.58) 0%, rgba(44, 8, 13, 0.38) 50%, rgba(30, 5, 9, 0.72) 100%),
+    url('/media/damask-bg.jpg');
+  background-repeat: repeat;
+  background-size: auto, 380px auto;
+  background-position: center top;
+}
+
+@media (min-width: 768px) {
+  .damask-backdrop {
+    background-size: auto, 480px auto;
+  }
+}
+
+/* Envelope 3D perspective helpers */
+.envelope-perspective {
+  perspective: 1400px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Polaroid card shadow */
+.polaroid-shadow {
+  box-shadow:
+    0 14px 30px -10px rgba(0, 0, 0, 0.55),
+    0 4px 10px -2px rgba(0, 0, 0, 0.3);
+}
+
+/* Comfortable touch focus ring */
+button:focus-visible,
+[role='button']:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 3px;
+}
