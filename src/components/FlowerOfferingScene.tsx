@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
+import { useMusic } from '../context/MusicContext';
 
 interface FlowerOfferingSceneProps {
   onAdvance: () => void;
@@ -7,6 +8,7 @@ interface FlowerOfferingSceneProps {
 
 export const FlowerOfferingScene: React.FC<FlowerOfferingSceneProps> = ({ onAdvance }) => {
   const prefersReducedMotion = useReducedMotion();
+  const { startFromInteraction } = useMusic();
   const [settled, setSettled] = useState(false);
   const [interactiveReady, setInteractiveReady] = useState(false);
   const hasAdvancedRef = useRef(false);
@@ -15,6 +17,7 @@ export const FlowerOfferingScene: React.FC<FlowerOfferingSceneProps> = ({ onAdva
   const triggerAdvance = () => {
     if (hasAdvancedRef.current) return;
     hasAdvancedRef.current = true;
+    startFromInteraction();
     onAdvance();
   };
 

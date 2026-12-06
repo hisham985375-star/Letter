@@ -1,7 +1,8 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Mic, Pause, Play, Volume2, VolumeX } from 'lucide-react';
 import { VOICE_NOTES, VoiceNoteItem } from '../data/letterContent';
+import { useMusic } from '../context/MusicContext';
 
 const formatTime = (sec: number): string => {
   if (!Number.isFinite(sec) || sec < 0) return '0:00';
@@ -59,7 +60,7 @@ const VoicePlayerCard: React.FC<VoicePlayerCardProps> = ({
         onEnded={() => onEnded(note.id)}
       />
 
-      <div className="mb-3 flex items-baseline justify-between gap-2">
+      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="font-serif-display m-0 text-lg font-semibold text-[#faf1e3]">
           {note.title}
         </h3>
@@ -108,8 +109,22 @@ const VoicePlayerCard: React.FC<VoicePlayerCardProps> = ({
 
 export const VoiceNoteSection: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
+  const { notifyMediaPlay, notifyMediaEnded, registerStopMediaListener } = useMusic();
   const audioMapRef = useRef<Record<string, HTMLAudioElement | null>>({});
   const [playingId, setPlayingId] = useState<string | null>(null);
+
+  useEffect(() => {
+    const unsubscribers = VOICE_NOTES.map((note) =>
+      registerStopMediaListener(`voice:${note.id}`, () => {
+        const el = audioMapRef.current[note.id];
+        if (el && !el.paused) {
+          el.pause();
+        }
+        setPlayingId((prev) => (prev === note.id ? null : prev));
+      })
+    );
+    return () => unsubscribers.forEach((unsub) => unsub());
+  }, [registerStopMediaListener]);
 
   const registerRef = (id: string, el: HTMLAudioElement | null) => {
     audioMapRef.current[id] = el;
@@ -127,6 +142,8 @@ export const VoiceNoteSection: React.FC = () => {
     });
 
     if (target.paused) {
+      // Completely pause background music before starting voice recording
+      notifyMediaPlay('voice', id);
       try {
         await target.play();
         setPlayingId(id);
@@ -140,9 +157,8 @@ export const VoiceNoteSection: React.FC = () => {
   };
 
   const handleEnded = (id: string) => {
-    if (playingId === id) {
-      setPlayingId(null);
-    }
+    setPlayingId((prev) => (prev === id ? null : prev));
+    notifyMediaEnded('voice', id);
   };
 
   return (

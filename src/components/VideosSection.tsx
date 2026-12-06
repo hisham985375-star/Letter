@@ -1,18 +1,33 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Film } from 'lucide-react';
 import { MEMORY_VIDEOS } from '../data/letterContent';
+import { useMusic } from '../context/MusicContext';
 
 export const VideosSection: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
+  const { notifyMediaPlay, notifyMediaEnded, registerStopMediaListener } = useMusic();
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
 
-  const handlePlay = (activeIdx: number) => {
+  useEffect(() => {
+    const unsubscribers = MEMORY_VIDEOS.map((vid, idx) =>
+      registerStopMediaListener(`video:${vid.id}`, () => {
+        const el = videoRefs.current[idx];
+        if (el && !el.paused) {
+          el.pause();
+        }
+      })
+    );
+    return () => unsubscribers.forEach((unsub) => unsub());
+  }, [registerStopMediaListener]);
+
+  const handlePlay = (activeIdx: number, id: string) => {
     videoRefs.current.forEach((vid, idx) => {
       if (idx !== activeIdx && vid && !vid.paused) {
         vid.pause();
       }
     });
+    notifyMediaPlay('video', id);
   };
 
   return (
@@ -65,7 +80,8 @@ export const VideosSection: React.FC = () => {
                   controls
                   playsInline
                   preload="metadata"
-                  onPlay={() => handlePlay(idx)}
+                  onPlay={() => handlePlay(idx, vid.id)}
+                  onEnded={() => notifyMediaEnded('video', vid.id)}
                   className="block max-h-[65dvh] w-full object-contain"
                 />
               </div>

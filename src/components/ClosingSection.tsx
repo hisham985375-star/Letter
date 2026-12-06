@@ -10,7 +10,7 @@ export const ClosingSection: React.FC<ClosingSectionProps> = ({ onReplay }) => {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <footer className="relative px-4 pt-8 pb-16 text-center sm:px-6 sm:pt-12 sm:pb-24">
+    <footer className="relative px-4 pt-8 pb-24 text-center sm:px-6 sm:pt-12 sm:pb-24">
       <motion.div
         initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
