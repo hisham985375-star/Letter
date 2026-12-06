@@ -18,9 +18,6 @@ dist/
 /*.png
 /*.PNG
 
-# Large video files (hosted in Supabase Storage for Option A)
-public/media/videos/*.mp4
-
 # Editor & OS files
 .DS_Store
 Thumbs.db
